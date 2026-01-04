@@ -1,0 +1,10 @@
+0000000000000000000000000000000000000000 df59644d81f445ed97a4c25101cb31f009d55f42 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1742623833 +0530	commit (initial): backend
+df59644d81f445ed97a4c25101cb31f009d55f42 df59644d81f445ed97a4c25101cb31f009d55f42 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1742628034 +0530	Branch: renamed refs/heads/master to refs/heads/main
+df59644d81f445ed97a4c25101cb31f009d55f42 ab7ccf00c1d95fb3c1014cbfd9f5bb619097e756 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743831901 +0530	commit: Initial commit
+ab7ccf00c1d95fb3c1014cbfd9f5bb619097e756 d1d5e0dfa53a2d9bd7938dc6fe0e575dac483c60 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743833571 +0530	commit: Add Dockerfile for Render deployment
+d1d5e0dfa53a2d9bd7938dc6fe0e575dac483c60 22c911732bf65e6ec9a95e9bbab1aa00d7d32580 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743927664 +0530	commit: Fix: Full Dockerfile for Render deployment
+22c911732bf65e6ec9a95e9bbab1aa00d7d32580 710e8e93f2399f1571d47b81e11c1bdbf7cc8211 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743928763 +0530	commit: Fixed Dockerfile for Render deploy
+710e8e93f2399f1571d47b81e11c1bdbf7cc8211 c31f22f4b8e86ebd50bde209801405e4e4b4a2ef Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743928969 +0530	commit: Fixed Dockerfile for Render deploy
+c31f22f4b8e86ebd50bde209801405e4e4b4a2ef dbc397480ccff66695a516a5f5770dd9d354ceb3 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743929086 +0530	commit: Fixed Dockerfile for Render deploy
+dbc397480ccff66695a516a5f5770dd9d354ceb3 e819212f16a20689264581ff0ec5b584885522ba Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1743929356 +0530	commit: Fixed Dockerfile for Render deploy
+e819212f16a20689264581ff0ec5b584885522ba bd8870ad4f31276dc34c0e75aed1595904d75f63 Ranjeet Ray <ranjeetkumarroya23@gmail.com> 1744050619 +0530	commit: Fix: Full Dockerfile for Render deployment

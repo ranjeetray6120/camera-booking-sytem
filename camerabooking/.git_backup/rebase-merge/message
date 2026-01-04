@@ -1,0 +1,5 @@
+Fix: Full Dockerfile for Render deployment
+
+# Conflicts:
+#	pom.xml
+#	src/main/resources/application.properties
