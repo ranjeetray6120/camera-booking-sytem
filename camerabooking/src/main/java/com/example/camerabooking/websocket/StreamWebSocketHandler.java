@@ -108,8 +108,10 @@ public class StreamWebSocketHandler extends TextWebSocketHandler {
 
         // 🔒 Auth Check: Verify that the user starting the stream is the photographer
         // for this booking
-        if (session.getPrincipal() != null) {
-            String currentUserEmail = session.getPrincipal().getName();
+        // 🔒 Auth Check: Verify that the user starting the stream is the photographer
+        // for this booking
+        String currentUserEmail = (String) session.getAttributes().get("username");
+        if (currentUserEmail != null) {
             // Assuming bookingId is Long, parse it
             try {
                 Long bId = Long.parseLong(bookingId);
@@ -129,12 +131,13 @@ public class StreamWebSocketHandler extends TextWebSocketHandler {
                 }
             } catch (NumberFormatException e) {
                 System.err.println("Invalid booking ID format");
+                sendError(session, "Invalid booking ID");
+                return;
             }
         } else {
             // Strict mode: Block anonymous streaming
-            // sendError(session, "Unauthorized");
-            // return;
-            System.out.println("Warning: Anonymous user starting stream (Dev Mode)");
+            sendError(session, "Unauthorized: Authentication required to stream.");
+            return;
         }
 
         String streamId = UUID.randomUUID().toString();
@@ -220,6 +223,7 @@ public class StreamWebSocketHandler extends TextWebSocketHandler {
         }
 
         // 🔒 Viewer Auth Check
+        // 🔒 Viewer Auth Check
         String bookingIdStr = streamSession.getBookingId();
         try {
             Long bookingId = Long.parseLong(bookingIdStr);
@@ -228,8 +232,9 @@ public class StreamWebSocketHandler extends TextWebSocketHandler {
             if (booking != null) {
                 if (!booking.isPublic()) {
                     // Private Event: Check if viewer is the Customer
-                    if (session.getPrincipal() != null) {
-                        String viewerEmail = session.getPrincipal().getName();
+                    String viewerEmail = (String) session.getAttributes().get("username");
+
+                    if (viewerEmail != null) {
                         // Check against Customer Email stored in Booking (or lookup User by ID)
                         // Using email for direct comparison as it's available
                         String customerEmail = booking.getCustomerEmail();

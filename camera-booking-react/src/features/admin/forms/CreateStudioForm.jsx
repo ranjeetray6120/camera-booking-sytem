@@ -35,7 +35,7 @@ const CreateStudioForm = ({ onSubmit, isLoading }) => {
 
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label className="block text-sm font-bold text-gray-700 mb-2">Studio Name</label>
                     <input
@@ -63,7 +63,7 @@ const CreateStudioForm = ({ onSubmit, isLoading }) => {
 
             <div className="bg-gray-50 p-6 rounded border border-gray-200">
                 <h4 className="text-sm font-bold text-gray-800 uppercase tracking-wide mb-4">Initial Admin Setup</h4>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="col-span-2">
                         <label className="block text-sm font-bold text-gray-700 mb-2">Admin Name</label>
                         <input

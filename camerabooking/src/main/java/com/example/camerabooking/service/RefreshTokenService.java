@@ -28,10 +28,15 @@ public class RefreshTokenService {
         return refreshTokenRepository.findByToken(token);
     }
 
+    @Transactional
     public RefreshToken createRefreshToken(Long userId) {
-        RefreshToken refreshToken = new RefreshToken();
+        RefreshToken refreshToken = refreshTokenRepository.findByUser(userRepository.findById(userId).get())
+                .orElse(new RefreshToken());
 
-        refreshToken.setUser(userRepository.findById(userId).get());
+        if (refreshToken.getUser() == null) {
+            refreshToken.setUser(userRepository.findById(userId).get());
+        }
+
         refreshToken.setExpiryDate(Instant.now().plusMillis(refreshTokenDurationMs));
         refreshToken.setToken(UUID.randomUUID().toString());
 

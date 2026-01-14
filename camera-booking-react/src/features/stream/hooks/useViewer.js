@@ -110,7 +110,8 @@ const useViewer = (bookingId) => {
     }, [config, bookingId, showToast]);
 
     const connectWebSocket = useCallback(() => {
-        const wsUrl = `ws://${window.location.hostname}:8080/signal`;
+        const token = sessionStorage.getItem('token');
+        const wsUrl = `ws://${window.location.hostname}:8080/signal?token=${token}`;
         ws.current = new WebSocket(wsUrl);
 
         ws.current.onopen = () => {

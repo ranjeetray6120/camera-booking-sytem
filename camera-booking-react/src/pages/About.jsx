@@ -1,7 +1,7 @@
 import React from 'react';
 import Navbar from '../layouts/Navbar';
 import Footer from '../layouts/Footer';
-import { Button, Card } from '../components/ui';
+import { Button, Card, CountUp } from '../components/ui';
 
 const About = () => {
     return (
@@ -9,9 +9,9 @@ const About = () => {
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 overflow-hidden">
-                <div className="container mx-auto px-6 text-center">
-                    <h1 className="text-5xl md:text-7xl font-bold mb-8 animate-fade-in">
+            <section className="relative pt-24 md:pt-32 pb-12 md:pb-20 overflow-hidden">
+                <div className="container mx-auto px-4 md:px-6 text-center">
+                    <h1 className="text-4xl md:text-7xl font-bold mb-6 md:mb-8 animate-fade-in">
                         We believe in <br />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">Perfect Moments</span>
                     </h1>
@@ -22,9 +22,9 @@ const About = () => {
             </section>
 
             {/* Mission Section */}
-            <section className="py-20 bg-gray-50 dark:bg-[#16161b]">
-                <div className="container mx-auto px-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <section className="py-12 md:py-20 bg-gray-50 dark:bg-[#16161b]">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 items-center">
                         <div className="relative">
                             <div className="rounded-3xl overflow-hidden shadow-2xl skew-y-2 hover:skew-y-0 transition-transform duration-700">
                                 <img
@@ -61,15 +61,32 @@ const About = () => {
             {/* Stats Section */}
             <section className="py-20">
                 <div className="container mx-auto px-6">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                         {[
-                            { label: 'Studios', value: '500+' },
-                            { label: 'Photographers', value: '2k+' },
-                            { label: 'Bookings', value: '50k+' },
-                            { label: 'Countries', value: '12' },
+                            { label: 'Studios', value: 500, suffix: '+' },
+                            {
+                                label: 'Photographers',
+                                value: 2000,
+                                suffix: '+',
+                                formatter: (n) => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : n
+                            },
+                            {
+                                label: 'Bookings',
+                                value: 50000,
+                                suffix: '+',
+                                formatter: (n) => n >= 1000 ? (n / 1000).toFixed(1).replace('.0', '') + 'k' : n
+                            },
+                            { label: 'Countries', value: 12, suffix: '' },
                         ].map((stat, idx) => (
                             <div key={idx} className="text-center p-8 rounded-3xl bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10">
-                                <p className="text-4xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">{stat.value}</p>
+                                <p className="text-4xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">
+                                    <CountUp
+                                        end={stat.value}
+                                        suffix={stat.suffix}
+                                        duration={2500}
+                                        formatter={stat.formatter}
+                                    />
+                                </p>
                                 <p className="text-gray-500 dark:text-gray-400 font-medium">{stat.label}</p>
                             </div>
                         ))}

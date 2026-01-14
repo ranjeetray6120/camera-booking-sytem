@@ -16,13 +16,13 @@ const Contact = () => {
         <div className="min-h-screen bg-white dark:bg-[#0e0e10] font-sans text-gray-900 dark:text-white transition-colors duration-300">
             <Navbar />
 
-            <section className="pt-32 pb-20">
-                <div className="container mx-auto px-6">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            <section className="pt-24 md:pt-32 pb-12 md:pb-20">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 items-start">
                         {/* Info Column */}
-                        <div className="space-y-12">
+                        <div className="space-y-8 md:space-y-12">
                             <div>
-                                <h1 className="text-5xl font-extrabold mb-6 tracking-tight">Let's talk about <br />your next <span className="text-indigo-500">Big Project</span></h1>
+                                <h1 className="text-4xl md:text-5xl font-extrabold mb-4 md:mb-6 tracking-tight">Let's talk about <br />your next <span className="text-indigo-500">Big Project</span></h1>
                                 <p className="text-lg text-gray-500 dark:text-gray-400 max-w-md">
                                     Have a question or looking for a specific studio setup? Reach out to our team — we're here to help.
                                 </p>
@@ -54,7 +54,7 @@ const Contact = () => {
                         </div>
 
                         {/* Form Column */}
-                        <Card className="p-8 md:p-12 dark:bg-[#16161b] border-gray-100 dark:border-white/5 shadow-2xl rounded-[2.5rem]">
+                        <Card className="p-6 md:p-12 dark:bg-[#16161b] border-gray-100 dark:border-white/5 shadow-2xl rounded-[2rem] md:rounded-[2.5rem]">
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">

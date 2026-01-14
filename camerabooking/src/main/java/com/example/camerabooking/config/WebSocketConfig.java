@@ -16,6 +16,7 @@ import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry
 public class WebSocketConfig implements WebSocketConfigurer {
     private final SignalingSocketHandler signalingSocketHandler;
     private final BookingService bookingService;
+    private final JwtHandshakeInterceptor jwtHandshakeInterceptor;
 
     @Bean
     public StreamWebSocketHandler streamWebSocketHandler() {
@@ -24,7 +25,12 @@ public class WebSocketConfig implements WebSocketConfigurer {
 
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(signalingSocketHandler, "/signal").setAllowedOrigins("*");
-        registry.addHandler(streamWebSocketHandler(), "/ws").setAllowedOrigins("*");
+        registry.addHandler(signalingSocketHandler, "/signal")
+                .addInterceptors(jwtHandshakeInterceptor)
+                .setAllowedOrigins("*");
+
+        registry.addHandler(streamWebSocketHandler(), "/ws")
+                .addInterceptors(jwtHandshakeInterceptor)
+                .setAllowedOrigins("*");
     }
 }

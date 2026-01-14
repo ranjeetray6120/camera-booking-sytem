@@ -29,14 +29,14 @@ const Dashboard = () => {
                     <div className="absolute top-[20%] -left-[10%] w-[50vw] h-[50vw] bg-indigo-200/40 rounded-full blur-[100px] mix-blend-multiply animate-blob animation-delay-2000"></div>
                 </div>
 
-                <main className="container mx-auto px-6 pt-32 pb-20 relative z-10">
-                    <div className="flex flex-col lg:flex-row justify-between items-end mb-16 gap-8">
+                <main className="container mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-20 relative z-10">
+                    <div className="flex flex-col lg:flex-row justify-between items-end mb-8 md:mb-16 gap-8">
                         <div className="max-w-2xl">
                             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10 text-xs font-medium text-indigo-600 dark:text-indigo-300 mb-6 backdrop-blur-sm">
                                 <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
                                 Ready for your next shoot?
                             </div>
-                            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4 md:mb-6 leading-tight">
                                 Welcome back, <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-pink-400">
                                     {user.name.split(' ')[0]}
@@ -47,18 +47,18 @@ const Dashboard = () => {
                             </p>
                         </div>
 
-                        <div className="flex flex-wrap gap-4 w-full lg:w-auto">
+                        <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
                             <Button
                                 onClick={() => navigate('/my-bookings')}
                                 variant="ghost"
-                                className="bg-white dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 !text-gray-900 dark:!text-white min-w-[160px] h-14 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2"
+                                className="bg-white dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 border border-gray-200 dark:border-white/10 !text-gray-900 dark:!text-white w-full sm:min-w-[160px] h-12 md:h-14 rounded-2xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2"
                             >
                                 <span className="text-xl">📅</span>
                                 <span className="font-bold">My Bookings</span>
                             </Button>
                             <Button
                                 onClick={() => navigate('/explore')}
-                                className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white min-w-[170px] h-14 rounded-2xl shadow-xl shadow-indigo-500/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2"
+                                className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white w-full sm:min-w-[170px] h-12 md:h-14 rounded-2xl shadow-xl shadow-indigo-500/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2"
                             >
                                 <span className="text-xl">📸</span>
                                 <span className="font-bold">Explore Studios</span>
@@ -88,27 +88,27 @@ const Dashboard = () => {
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 lg:pt-56 lg:pb-40 overflow-hidden">
+            <section className="relative pt-24 pb-16 lg:pt-56 lg:pb-40 overflow-hidden">
                 {/* Visual Interest Backgrounds */}
                 <div className="absolute top-0 right-0 -z-10 w-full h-full">
                     <div className="absolute top-[-10%] right-[-10%] w-[60%] h-[60%] bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-[120px] animate-blob"></div>
                     <div className="absolute bottom-[10%] left-[-5%] w-[40%] h-[40%] bg-purple-500/10 dark:bg-purple-500/5 rounded-full blur-[100px] animate-blob animation-delay-2000"></div>
                 </div>
 
-                <div className="container mx-auto px-6 text-center lg:text-left">
-                    <div className="flex flex-col lg:flex-row items-center gap-20">
-                        <div className="lg:w-1/2 relative z-10">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10 text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-8 backdrop-blur-md">
+                <div className="container mx-auto px-4 md:px-6 text-center lg:text-left">
+                    <div className="flex flex-col lg:flex-row items-center gap-12 md:gap-20">
+                        <div className="lg:w-1/2 relative z-10 pt-10 lg:pt-0">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10 text-[10px] md:text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-6 md:mb-8 backdrop-blur-md">
                                 <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
                                 TRUSTED BY 500+ CREATIVES IN INDIA
                             </div>
-                            <h1 className="text-6xl lg:text-8xl font-black leading-[1.1] mb-8 tracking-tighter text-gray-900 dark:text-white">
+                            <h1 className="text-4xl sm:text-6xl lg:text-8xl font-black leading-[1.05] mb-6 md:mb-8 tracking-tighter text-gray-900 dark:text-white">
                                 Capture <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400">
                                     Perfection.
                                 </span>
                             </h1>
-                            <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+                            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 md:mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
                                 Book world-class photography studios, professional gear, and elite creators in seconds. Your next masterpiece starts here.
                             </p>
                             <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
@@ -205,7 +205,7 @@ const Dashboard = () => {
                                     </li>
                                 ))}
                             </ul>
-                            <Button fullWidth variant="outline" className="rounded-2xl h-12 border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-300">Book Now</Button>
+                            <Button fullWidth variant="outline" onClick={() => navigate('/explore')} className="rounded-2xl h-12 border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-300">Book Now</Button>
                         </Card>
 
                         {/* Gold Member */}
@@ -231,7 +231,7 @@ const Dashboard = () => {
                                     </li>
                                 ))}
                             </ul>
-                            <Button fullWidth className="rounded-2xl h-12 bg-gradient-to-r from-indigo-600 to-purple-600 border-0 shadow-lg shadow-indigo-500/40 transform hover:scale-[1.02] transition-transform">Get the Deal</Button>
+                            <Button fullWidth onClick={() => navigate('/explore')} className="rounded-2xl h-12 bg-gradient-to-r from-indigo-600 to-purple-600 border-0 shadow-lg shadow-indigo-500/40 transform hover:scale-[1.02] transition-transform">Get the Deal</Button>
                         </Card>
 
                         {/* Corporate Plan */}
@@ -249,7 +249,7 @@ const Dashboard = () => {
                                     </li>
                                 ))}
                             </ul>
-                            <Button fullWidth variant="outline" className="rounded-2xl h-12 border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-300">Contact Sales</Button>
+                            <Button fullWidth variant="outline" onClick={() => navigate('/contact')} className="rounded-2xl h-12 border-gray-200 dark:border-white/10 hover:bg-gray-50 dark:hover:bg-white/5 dark:text-gray-300">Contact Sales</Button>
                         </Card>
                     </div>
                 </div>

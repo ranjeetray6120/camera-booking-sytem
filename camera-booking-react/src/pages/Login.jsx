@@ -91,7 +91,7 @@ const Login = () => {
 
                     {loginMutation.isError && (
                         <div className="p-3 rounded-lg bg-red-50 border border-red-100 text-red-600 text-sm text-center">
-                            Login failed. Please check your credentials.
+                            {loginMutation.error?.response?.data?.message || loginMutation.error?.message || "Login failed. Please check your credentials."}
                         </div>
                     )}
 

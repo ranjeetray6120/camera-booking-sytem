@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Dynamically determine the backend URL based on the current hostname
 // This allows the app to work on localhost, 192.168.x.x, etc.
-const API_BASE_URL = `http://${window.location.hostname}:8080`;
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 const api = axios.create({
     baseURL: API_BASE_URL,
@@ -15,21 +15,25 @@ const api = axios.create({
 api.interceptors.request.use(
     (config) => {
         // 1. Auth Token
-        // Check localStorage first (preferred), then fall back to parsing sessionStorage user object
-        let token = localStorage.getItem('token');
+        let token = null;
 
-        if (!token) {
-            const loggedInUserStr = sessionStorage.getItem('loggedInUser');
-            if (loggedInUserStr) {
-                try {
-                    const user = JSON.parse(loggedInUserStr);
-                    if (user && user.token) {
-                        token = user.token;
-                    }
-                } catch (e) {
-                    console.error("Error parsing loggedInUser from sessionStorage", e);
+        // Check sessionStorage first (current session)
+        const loggedInUserStr = sessionStorage.getItem('loggedInUser');
+        if (loggedInUserStr) {
+            try {
+                const user = JSON.parse(loggedInUserStr);
+                if (user && user.token) {
+                    token = user.token;
                 }
+            } catch (e) {
+                console.error("Error parsing loggedInUser from sessionStorage", e);
+                sessionStorage.removeItem('loggedInUser'); // Clear corrupted data
             }
+        }
+
+        // Fallback to localStorage (remember me) if no session token
+        if (!token) {
+            token = localStorage.getItem('token');
         }
 
         if (token) {

@@ -49,9 +49,9 @@ const StudioList = () => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 p-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 p-2 md:p-4">
                 {studios.map((studio, idx) => (
-                    <div key={studio.id} className="group relative bg-white dark:bg-[#18181b] border border-gray-100 dark:border-white/5 rounded-[3rem] overflow-hidden transition-all duration-700 hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_40px_80px_-15px_rgba(79,70,229,0.2)] hover:-translate-y-4">
+                    <div key={studio.id} className="group relative bg-white dark:bg-[#18181b] border border-gray-100 dark:border-white/5 rounded-[2rem] md:rounded-[3rem] overflow-hidden transition-all duration-700 hover:shadow-[0_40px_80px_-15px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_40px_80px_-15px_rgba(79,70,229,0.2)] hover:-translate-y-4">
                         {/* Image Section */}
                         <div className="h-64 relative overflow-hidden">
                             <img
@@ -71,7 +71,7 @@ const StudioList = () => {
                         </div>
 
                         {/* Content Section */}
-                        <div className="p-10 relative">
+                        <div className="p-6 md:p-10 relative">
                             {/* Floating Icon Container */}
                             <div className="absolute -top-12 left-10 w-20 h-20 rounded-3xl bg-white dark:bg-[#202024] shadow-2xl border border-gray-100 dark:border-white/10 flex items-center justify-center text-4xl transform group-hover:-rotate-6 transition-transform">
                                 📸

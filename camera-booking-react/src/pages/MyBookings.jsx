@@ -17,20 +17,20 @@ const MyBookings = () => {
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-[#0e0e10] transition-colors duration-300">
             <Navbar />
-            <main className="max-w-[95%] mx-auto pt-32 pb-20">
-                <div className="flex justify-between items-center mb-12">
-                    <h1 className="text-4xl font-black text-gray-900 dark:text-white tracking-tight">My Bookings</h1>
-                    <Button onClick={() => navigate('/booking')} className="rounded-2xl shadow-lg shadow-primary-500/20">New Booking</Button>
+            <main className="max-w-[95%] mx-auto pt-24 md:pt-32 pb-20">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 md:mb-12 gap-4">
+                    <h1 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white tracking-tight">My Bookings</h1>
+                    <Button onClick={() => navigate('/explore')} className="w-full md:w-auto rounded-2xl shadow-lg shadow-primary-500/20">New Booking</Button>
                 </div>
 
                 {isLoading ? (
                     <div className="text-center py-20 text-gray-500">Loading your bookings...</div>
                 ) : bookings.length === 0 ? (
-                    <Card className="p-16 text-center border-dashed border-2 border-gray-200 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-[2.5rem]">
-                        <span className="text-6xl mb-6 block">📸</span>
+                    <Card className="p-8 md:p-16 text-center border-dashed border-2 border-gray-200 dark:border-white/10 bg-white/50 dark:bg-white/5 rounded-[2.5rem]">
+                        <span className="text-5xl md:text-6xl mb-6 block">📸</span>
                         <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">No bookings yet</h3>
                         <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-sm mx-auto">You haven't booked any photography sessions yet. Start your creative journey today!</p>
-                        <Button variant="outline" onClick={() => navigate('/booking')} className="rounded-xl px-8">Book Now</Button>
+                        <Button variant="outline" onClick={() => navigate('/explore')} className="rounded-xl px-8">Book Now</Button>
                     </Card>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

@@ -3,7 +3,7 @@ import React from 'react';
 const PhotographerProfileTab = ({ user, bookingsCount }) => {
     return (
         <div className="max-w-2xl bg-white dark:bg-gray-800 rounded-2xl shadow-md p-8 animate-fade-in border border-gray-100 dark:border-gray-700 transition-colors">
-            <div className="flex items-center gap-6 mb-8 pb-8 border-b dark:border-gray-700">
+            <div className="flex flex-col sm:flex-row items-center gap-6 mb-8 pb-8 border-b dark:border-gray-700">
                 <div className="w-24 h-24 bg-yellow-500 rounded-full flex items-center justify-center text-white text-4xl font-black shadow-lg">
                     {user.name?.charAt(0)}
                 </div>
@@ -16,7 +16,7 @@ const PhotographerProfileTab = ({ user, bookingsCount }) => {
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div>
                     <h4 className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase mb-4">Account Stats</h4>
                     <div className="space-y-4">

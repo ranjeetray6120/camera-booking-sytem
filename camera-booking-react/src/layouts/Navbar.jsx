@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLogout } from '../features/auth/hooks/useAuth';
-import { Button } from '../components/ui';
+import { Button, ThemeToggle } from '../components/ui';
 import { useTheme } from '../context/ThemeContext';
 import NotificationBell from '../features/notifications/NotificationBell';
 
@@ -55,7 +55,7 @@ const Navbar = () => {
             <nav className={`
                 w-full max-w-[98%] transition-all duration-500 rounded-[2.5rem] 
                 ${scrolled || isMobileMenuOpen
-                    ? 'glass-effect py-2 px-10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(79,70,229,0.1)]'
+                    ? 'glass-effect py-2 px-5 md:px-10 shadow-[0_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_50px_rgba(79,70,229,0.1)]'
                     : 'bg-transparent py-4 px-4'
                 }
                 flex justify-between items-center relative
@@ -71,7 +71,7 @@ const Navbar = () => {
                 </Link>
 
                 {/* Desktop Nav */}
-                <div className="hidden md:flex items-center gap-2">
+                <div className="hidden lg:flex items-center gap-2">
                     {navLinks.map((link, idx) => (
                         <Link
                             key={idx}
@@ -85,29 +85,31 @@ const Navbar = () => {
 
                 <div className="flex items-center gap-2">
                     {/* Theme Toggle */}
-                    <button
-                        onClick={toggleTheme}
-                        className="w-10 h-10 flex items-center justify-center rounded-xl text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10 transition-all"
-                    >
-                        {theme === 'dark' ? '☀️' : '🌙'}
-                    </button>
+                    {/* Theme Toggle */}
+                    <div className="hidden lg:block">
+                        <ThemeToggle />
+                    </div>
 
-                    <div className="h-6 w-px bg-gray-200 dark:bg-white/10 mx-2 hidden sm:block"></div>
+                    <div className="h-6 w-px bg-gray-200 dark:bg-white/10 mx-2 hidden lg:block"></div>
 
                     {user ? (
-                        <div className="flex items-center gap-4">
-                            <NotificationBell />
-                            <span className="text-sm font-bold text-slate-900 dark:text-white hidden lg:block">
+                        <div className="flex items-center gap-2 md:gap-4">
+                            <div className="hidden lg:block">
+                                <NotificationBell />
+                            </div>
+                            <span className="text-sm font-bold text-slate-900 dark:text-white hidden xl:block">
                                 {user.name.split(' ')[0]}
                             </span>
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={handleLogout}
-                                className="rounded-xl font-bold text-slate-700 dark:text-red-400 hover:bg-slate-100 dark:hover:bg-red-500/10 border border-slate-200 dark:border-white/5"
-                            >
-                                Sign Out
-                            </Button>
+                            <div className="hidden lg:block">
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={handleLogout}
+                                    className="rounded-xl font-bold text-slate-700 dark:text-red-400 hover:bg-slate-100 dark:hover:bg-red-500/10 border border-slate-200 dark:border-white/5"
+                                >
+                                    Sign Out
+                                </Button>
+                            </div>
                         </div>
                     ) : (
                         <div className="flex items-center gap-2">
@@ -115,7 +117,7 @@ const Navbar = () => {
                                 Login
                             </Link>
                             <Link to="/register">
-                                <Button size="sm" className="rounded-xl px-6 bg-indigo-600 hover:bg-indigo-700 shadow-xl shadow-indigo-500/20 font-bold border-0">
+                                <Button size="sm" className="hidden md:flex rounded-xl px-6 bg-indigo-600 hover:bg-indigo-700 shadow-xl shadow-indigo-500/20 font-bold border-0">
                                     Join Now
                                 </Button>
                             </Link>
@@ -125,7 +127,7 @@ const Navbar = () => {
                     {/* Mobile Menu Toggle */}
                     <button
                         onClick={toggleMobileMenu}
-                        className="md:hidden w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl transition-all"
+                        className="lg:hidden w-10 h-10 flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-xl transition-all ml-2"
                     >
                         {isMobileMenuOpen ? '✕' : '☰'}
                     </button>
@@ -133,20 +135,72 @@ const Navbar = () => {
 
                 {/* Mobile Menu Overlay */}
                 <div className={`
-                    md:hidden absolute top-[calc(100%+12px)] left-0 w-full glass-effect rounded-[2rem] shadow-2xl transition-all duration-300 overflow-hidden
-                    ${isMobileMenuOpen ? 'max-h-[500px] opacity-100 scale-100' : 'max-h-0 opacity-0 scale-95'}
+                    lg:hidden absolute top-[calc(100%+12px)] left-0 w-full glass-effect rounded-[2rem] shadow-2xl transition-all duration-300 overflow-hidden
+                    ${isMobileMenuOpen ? 'max-h-[600px] opacity-100 scale-100' : 'max-h-0 opacity-0 scale-95'}
                 `}>
-                    <div className="flex flex-col p-8 space-y-6">
+                    <div className="flex flex-col p-6 space-y-4">
                         {navLinks.map((link, idx) => (
                             <Link
                                 key={idx}
                                 to={link.path}
                                 onClick={() => setIsMobileMenuOpen(false)}
-                                className="text-xl font-black text-gray-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                className="text-xl font-black text-center py-2 text-gray-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
                             >
                                 {link.label}
                             </Link>
                         ))}
+
+                        <div className="h-px w-full bg-gray-200 dark:bg-white/10 my-2"></div>
+
+                        {/* Mobile Utilities (Theme & Notifications) */}
+                        <div className="flex items-center justify-center gap-8 py-2">
+                            <div className="scale-125">
+                                <ThemeToggle />
+                            </div>
+
+                            {user && (
+                                <div className="flex items-center gap-2">
+                                    <NotificationBell />
+                                    <span className="text-lg font-bold text-gray-600 dark:text-gray-300">Alerts</span>
+                                </div>
+                            )}
+                        </div>
+
+                        {user ? (
+                            <div className="hidden lg:block">
+                                <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    onClick={handleLogout}
+                                    className="rounded-xl font-bold text-slate-700 dark:text-red-400 hover:bg-slate-100 dark:hover:bg-red-500/10 border border-slate-200 dark:border-white/5"
+                                >
+                                    Sign Out
+                                </Button>
+                            </div>
+                        ) : (
+                            <div className="flex flex-col gap-3">
+                                <Link to="/login" onClick={() => setIsMobileMenuOpen(false)}>
+                                    <Button variant="ghost" fullWidth className="justify-center text-lg">Login</Button>
+                                </Link>
+                                <Link to="/register" onClick={() => setIsMobileMenuOpen(false)}>
+                                    <Button fullWidth className="justify-center text-lg bg-indigo-600">Join Now</Button>
+                                </Link>
+                            </div>
+                        )}
+
+                        {user && (
+                            <Button
+                                onClick={() => {
+                                    handleLogout();
+                                    setIsMobileMenuOpen(false);
+                                }}
+                                fullWidth
+                                size="lg"
+                                className="rounded-2xl font-bold bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-100 dark:border-red-500/20 hover:bg-red-100 dark:hover:bg-red-500/20 shadow-none mt-2 lg:hidden"
+                            >
+                                Sign Out
+                            </Button>
+                        )}
                     </div>
                 </div>
             </nav>

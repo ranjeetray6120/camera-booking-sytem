@@ -47,10 +47,10 @@ const Broadcast = () => {
             </div>
 
             {/* Main Studio View - Grid Layout */}
-            <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
+            <div className="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
 
                 {/* Left: Video Feed Section */}
-                <div className="flex-[3] relative p-4 lg:p-6 flex flex-col justify-center bg-gradient-to-br from-black/0 to-black/40">
+                <div className="flex-none lg:flex-[3] relative p-4 lg:p-6 flex flex-col justify-center bg-gradient-to-br from-black/0 to-black/40 min-h-[50vh] lg:min-h-0">
                     <div className="w-full h-full flex flex-col">
                         <div className={`relative flex-1 bg-black rounded-[2rem] overflow-hidden shadow-2xl transition-all duration-500 ${isLive ? 'ring-2 ring-red-500/20 shadow-[0_0_50px_rgba(0,0,0,0.5)]' : 'ring-1 ring-white/10'}`}>
                             <video

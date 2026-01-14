@@ -40,11 +40,11 @@ const MediaSelection = () => {
         <div className="min-h-screen bg-white dark:bg-[#0e0e10] font-sans text-gray-900 dark:text-white transition-colors duration-300">
             <Navbar />
 
-            <section className="pt-48 pb-32">
-                <div className="container mx-auto px-6">
-                    <div className="flex flex-col lg:flex-row gap-16 items-start">
+            <section className="pt-24 md:pt-48 pb-16 md:pb-32">
+                <div className="container mx-auto px-4 md:px-6">
+                    <div className="flex flex-col lg:flex-row gap-8 lg:gap-16 items-start">
                         {/* Sidebar Status */}
-                        <div className="lg:w-1/3 lg:sticky lg:top-48">
+                        <div className="w-full lg:w-1/3 lg:sticky lg:top-48">
                             <div className="glass-effect p-10 rounded-[3.5rem] shadow-2xl space-y-8 border-white/40 dark:border-white/5">
                                 <div>
                                     <div className="text-[10px] font-black tracking-widest text-indigo-500 uppercase mb-3">AI Culling Service</div>
@@ -120,7 +120,7 @@ const MediaSelection = () => {
                                         afterImage={currentMedia.enhanced}
                                     />
 
-                                    <div className="grid grid-cols-4 md:grid-cols-5 gap-4 md:gap-6">
+                                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3 md:gap-6">
                                         {sessionMedia.map((m, i) => (
                                             <div
                                                 key={m.id}

@@ -24,10 +24,10 @@ const Booking = () => {
                 <div className="absolute top-[20%] -left-[10%] w-[50vw] h-[50vw] bg-indigo-900/10 rounded-full blur-[100px] mix-blend-screen animate-blob animation-delay-2000"></div>
             </div>
 
-            <div className="container mx-auto px-6 pt-32 pb-20 flex-1 flex items-center justify-center relative z-10">
-                <Card className="w-full max-w-2xl p-10 shadow-2xl rounded-[2.5rem] border-gray-200/50 dark:border-white/5 bg-white/80 dark:bg-[#16161b]/80 backdrop-blur-xl transition-all">
-                    <div className="text-center mb-10">
-                        <h2 className="text-4xl font-black text-slate-900 dark:text-white tracking-tight">Book Your Session</h2>
+            <div className="container mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-12 md:pb-20 flex-1 flex items-center justify-center relative z-10">
+                <Card className="w-full max-w-2xl p-6 md:p-10 shadow-2xl rounded-[2rem] md:rounded-[2.5rem] border-gray-200/50 dark:border-white/5 bg-white/80 dark:bg-[#16161b]/80 backdrop-blur-xl transition-all">
+                    <div className="text-center mb-8 md:mb-10">
+                        <h2 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">Book Your Session</h2>
                         {studio && (
                             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-sm font-bold text-indigo-600 dark:text-indigo-400 mt-4 backdrop-blur-sm">
                                 <span className="flex h-2 w-2 rounded-full bg-indigo-500 animate-pulse"></span>
@@ -49,8 +49,8 @@ const Booking = () => {
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-8">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <form onSubmit={handleSubmit} className="space-y-6 md:space-y-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                             <Select
                                 label="Event Type"
                                 value={eventType}

@@ -45,6 +45,11 @@ const TopBar = ({
                 </div>
             </div>
 
+            {/* Mobile View Title Overlay */}
+            <div className={`md:hidden absolute left-1/2 -translate-x-1/2 font-bold text-gray-900 dark:text-white pointer-events-none transition-opacity ${title.length > 20 ? 'opacity-0' : 'opacity-100'}`}>
+                {title}
+            </div>
+
             {/* Middle Section: Search (Hidden on Mobile) */}
             <div className="hidden lg:flex flex-1 max-w-md mx-8">
                 <div className="relative w-full group">

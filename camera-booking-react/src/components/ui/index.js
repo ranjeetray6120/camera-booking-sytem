@@ -8,3 +8,7 @@ export { default as Modal } from './Modal';
 export { default as Select } from './Select';
 export { default as Toast } from './Toast';
 export { default as TopBar } from './TopBar';
+export { default as CountUp } from './CountUp';
+export { default as ThemeToggle } from './ThemeToggle';
+export { default as ErrorBoundary } from './ErrorBoundary';
+export { default as LoadingSpinner } from './LoadingSpinner';

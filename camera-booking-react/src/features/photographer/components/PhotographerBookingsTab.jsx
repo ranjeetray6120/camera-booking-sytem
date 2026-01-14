@@ -6,7 +6,7 @@ const PhotographerBookingsTab = ({ bookings, onSelectBooking }) => {
             <h2 className="text-2xl font-bold text-gray-800 dark:text-white border-b dark:border-gray-800 pb-4">My Schedule</h2>
             <div className="grid gap-4">
                 {bookings.map(booking => (
-                    <div key={booking.id} className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 border-l-4 border-l-yellow-500 flex justify-between items-center transition-colors">
+                    <div key={booking.id} className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 border-l-4 border-l-yellow-500 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 transition-colors">
                         <div>
                             <h3 className="font-bold text-gray-900 dark:text-gray-100">{booking.eventName}</h3>
                             <p className="text-sm text-gray-500 dark:text-gray-400">{booking.date} | {booking.location}</p>

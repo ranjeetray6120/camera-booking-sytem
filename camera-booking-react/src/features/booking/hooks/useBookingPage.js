@@ -19,6 +19,12 @@ const useBookingPage = () => {
 
     useEffect(() => {
         try {
+            // Enforce Studio Selection
+            if (!studio) {
+                navigate('/explore');
+                return;
+            }
+
             const userData = JSON.parse(sessionStorage.getItem('loggedInUser'));
             if (userData) {
                 setUser(userData);
@@ -29,7 +35,7 @@ const useBookingPage = () => {
         } catch (e) {
             console.error("Failed to parse user", e);
         }
-    }, [navigate]);
+    }, [navigate, studio]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
